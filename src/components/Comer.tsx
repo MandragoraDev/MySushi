@@ -92,7 +92,7 @@ export function Comer({ estado }: { estado: Estado }) {
       </button>
       <div className="panel">
         <h1 className="oculto" id="titulo" tabIndex={-1}>
-          Sushi Tap
+          MySushi
         </h1>
         <div className="dice">
           <div className="dialogo px">

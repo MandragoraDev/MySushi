@@ -8,11 +8,11 @@ const titulo = Pixelify_Sans({ weight: "700", subsets: ["latin"], variable: "--t
 const descripcion = "Cuenta las piezas que comes en el rodizio de sushi mientras tu fugu se infla.";
 
 export const metadata: Metadata = {
-  title: "Sushi Tap",
+  title: "MySushi",
   description: descripcion,
-  applicationName: "Sushi Tap",
-  appleWebApp: { capable: true, title: "Sushi Tap", statusBarStyle: "black-translucent" },
-  openGraph: { title: "Sushi Tap", description: descripcion, locale: "es_BO", type: "website" },
+  applicationName: "MySushi",
+  appleWebApp: { capable: true, title: "MySushi", statusBarStyle: "black-translucent" },
+  openGraph: { title: "MySushi", description: descripcion, locale: "es_BO", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#2a2454", viewportFit: "cover" };

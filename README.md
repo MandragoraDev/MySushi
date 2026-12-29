@@ -1,4 +1,4 @@
-# Sushi Tap
+# MySushi
 
 Cuenta las piezas que comes en un rodizio de sushi. Un fugu en pixel art se infla con cada una y, al terminar, puedes ver cuánto te salió cada pieza.
 

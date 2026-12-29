@@ -37,7 +37,7 @@ export function App() {
   if (!estado)
     return (
       <main className="cargando">
-        <h1>Sushi Tap</h1>
+        <h1>MySushi</h1>
         <p>Preparando la barra…</p>
       </main>
     );

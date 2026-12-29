@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { estadoInicial, limpiar, type Estado } from "./estado";
 
-const CLAVE = "sushi-tap";
+const CLAVE = "mysushi";
 
 let estado: Estado | null = null;
 let seGuarda = true;

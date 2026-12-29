@@ -46,7 +46,7 @@ export function Instalar() {
         poner(null);
       }}
     >
-      Instalar Sushi Tap
+      Instalar MySushi
     </button>
   );
 }

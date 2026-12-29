@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. La cuenta no pasa por aquí: vive en localStorage.
-const CACHE = "sushi-tap-1";
+const CACHE = "mysushi-1";
 const BASE = ["/", "/manifest.webmanifest", "/icono-192.png", "/icono-512.png"];
 
 self.addEventListener("install", (e) => {

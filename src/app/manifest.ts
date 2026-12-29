@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Sushi Tap",
-    short_name: "Sushi Tap",
+    name: "MySushi",
+    short_name: "MySushi",
     description: "Cuenta las piezas que comes en el rodizio de sushi.",
     lang: "es",
     start_url: "/",

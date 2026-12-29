@@ -81,14 +81,14 @@ export const crearImagen = async (c: Cuenta, accesorio: IdAccesorio | null): Pro
   }
   const pie = c.lugar ? `${c.lugar}, ${fechaCorta(c.cuando)}` : fechaCorta(c.cuando);
   escribir(pie, W / 2, cada === null ? 1660 : 1745, 40, "center", 860);
-  escribir("Sushi Tap", W / 2, 1805, 34, "center", 860);
+  escribir("MySushi", W / 2, 1805, 34, "center", 860);
 
   return new Promise((ok, mal) => canvas.toBlob((b) => (b ? ok(b) : mal(new Error("sin imagen"))), "image/png"));
 };
 
 /** Abre el menú de compartir del teléfono; si no existe, descarga la imagen. */
 export const compartir = async (blob: Blob): Promise<"compartida" | "descargada" | "cancelada"> => {
-  const archivo = new File([blob], "sushi-tap.png", { type: "image/png" });
+  const archivo = new File([blob], "mysushi.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [archivo] })) {
     try {
       await navigator.share({ files: [archivo] });
