@@ -22,3 +22,9 @@ npm run typecheck
 ```
 
 `npm run iconos` vuelve a generar los íconos a partir de los dibujos.
+
+## Autoría
+
+© 2026 MandragoraDev ([@mandragora.dev](https://www.instagram.com/mandragora.dev/)). Todos los derechos reservados.
+
+Puedes ver el código para aprender, pero no copiar, publicar ni reutilizar el código o los dibujos sin permiso.

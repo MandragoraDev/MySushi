@@ -5,6 +5,7 @@ import { fechaBreve } from "@/lib/imagen";
 import { SUSHI } from "@/lib/sushi";
 import { Pestanas } from "./Album";
 import { Fugu } from "./Dibujos";
+import { Firma } from "./Firma";
 import { Instalar } from "./Instalar";
 
 const en = (lugar: string) => (lugar ? ` en ${lugar}` : "");
@@ -69,6 +70,7 @@ export function Historial({ estado }: { estado: Estado }) {
       )}
       <Instalar />
       <p className="nota">Todo se guarda solo en este dispositivo.</p>
+      <Firma />
     </main>
   );
 }

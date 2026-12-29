@@ -7,6 +7,7 @@ import { cambiar } from "@/lib/tienda";
 import { BotonFavorito } from "./Comer";
 import { Dialogo } from "./Dialogo";
 import { Fugu, Sushi } from "./Dibujos";
+import { Firma } from "./Firma";
 
 export function Pestanas({ activa }: { activa: "album" | "historial" }) {
   return (
@@ -74,6 +75,7 @@ export function Album({ estado }: { estado: Estado }) {
           );
         })}
       </div>
+      <Firma />
       {visto && (
         <Dialogo titulo={SUSHI[visto].nombre} alCerrar={() => setVisto(null)}>
           <Sushi tipo={visto} />

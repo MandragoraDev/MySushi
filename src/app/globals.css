@@ -160,6 +160,7 @@ dd { font-size: 28px; line-height: 1.15; }
 .visitas strong { font-weight: 400; font-size: 18px; overflow-wrap: anywhere; }
 .visitas a span { font-size: 14px; }
 .nota { padding-top: 20px; font-size: 15px; }
+.firma { display: inline-block; padding: 11px 0; text-underline-offset: 4px; }
 .instalar { margin-top: 20px; padding-inline: 20px; }
 
 /* Computadora y teléfono acostado: escena a la izquierda, platos a la derecha */
