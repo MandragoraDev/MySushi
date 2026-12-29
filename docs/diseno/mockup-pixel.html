@@ -60,11 +60,11 @@ figure{margin:0;width:min(390px,100%)}figcaption{padding:14px 4px 0}
 <body>
 <div class="fila">
  <figure><div class="pantalla px" id="comer">
-  <button id="escena" aria-label="Repetir la última pieza"><canvas id="cv" width="130" height="158"></canvas></button>
+  <button id="escena" aria-label="Sumar una pieza sin elegir el tipo"><canvas id="cv" width="130" height="158"></canvas></button>
   <div class="dialogo px"><p id="dice" aria-live="polite"></p></div>
   <div class="cinta" id="cinta"></div>
   <div class="pie"><button class="b px" id="des">Deshacer</button><button class="b px" id="alb">Álbum</button><button class="b r px" id="ter">Terminar</button></div>
- </div><figcaption>Comer: toca un sushi y el fugu se lo come. Se infla y los platos vacíos se apilan a su lado. Sin precios.</figcaption></figure>
+ </div><figcaption>Comer: toca el sushi que se parezca al tuyo. Si no sabes cuál es, toca el morado o al fugu y se cuenta igual.</figcaption></figure>
  <figure><div class="pantalla cuenta px" id="cuenta">
   <div class="boleta"><canvas id="fin" width="130" height="148"></canvas><h2 class="t" id="total"></h2><div class="comido" id="comido"></div>
    <div class="precio"><label for="pago">¿Cuánto pagaste? (Bs)<input id="pago" inputmode="decimal" value="120"></label><div class="sale"><span>Cada pieza te salió a</span><span class="t" id="cada"></span></div></div></div>
@@ -73,8 +73,8 @@ figure{margin:0;width:min(390px,100%)}figcaption{padding:14px 4px 0}
  <figure><div class="pantalla album px" id="album">
   <header><h2>Álbum de sushi</h2><p id="cuantos"></p></header>
   <div class="rejilla" id="rejilla"></div>
-  <div class="logros px"><canvas id="premio" width="56" height="46"></canvas><p>Ganaste la vincha de itamae por llegar a 25 piezas. Tu fugu ya la lleva puesta.</p></div>
- </div><figcaption>Álbum: cada tipo nuevo que pruebas se descubre. Los logros le dan accesorios a tu fugu.</figcaption></figure>
+  <div class="logros px"><canvas id="premio" width="56" height="46"></canvas><p id="pista">Ganaste la vincha de itamae por llegar a 25 piezas. Tu fugu ya la lleva puesta.</p></div>
+ </div><figcaption>Álbum: toca cualquier sushi y te dice cómo reconocerlo. Cada tipo nuevo que pruebas se descubre.</figcaption></figure>
 </div>
 <p class="nota">Los números de este mockup son de ejemplo.</p>
 <script>
@@ -88,6 +88,7 @@ const NIG=['....kkkkkkkkkkkk....','..kkTLTTTLTTTLTTkk..','.kTTLTTTLTTTLTTTTTk.',
 const nig=(T,L,D)=>g=>mapa(g,NIG,{k:K,w:'#fff8e8',g:'#d9c9c4',T,L,D},4,1);
 const roe=[[7,3],[11,2],[15,2],[19,3],[9,5],[13,5],[17,5],[21,5]];
 const S={
+ misterio:['No sé cuál es',g=>{nig('#9a7fd6','#b9a3ea','#7459b3')(g);mapa(g,['.kkkkk.','kyyyyyk','kykkkyk','.k.kyyk','..kyyk.','..kyk..','...k...','..kyk..','...k...'],{k:K,y:'#ffe08a'},10,1)}],
  salmon:['Salmón',nig('#ff8a4f','#ffd0a6','#e0603a')],
  maki:['Maki',g=>{for(const[x,y,c]of[[9,7,'#ff8a4f'],[19,8,'#8cc152']]){disco(g,K,x,y,6);disco(g,'#2f5b52',x,y,5);disco(g,'#fff8e8',x,y,4);R(g,'#d9c9c4',x-2,y+3,5,1);R(g,c,x-1,y-1,3,3);R(g,'#fff',x-1,y-1)}}],
  california:['California',g=>{disco(g,K,14,7,8,7);disco(g,'#fff8e8',14,7,7,6);for(const[x,y]of[[9,4],[12,2],[17,2],[20,5],[20,9],[8,8],[10,11],[15,12],[18,11]])R(g,'#ff8a4f',x,y,2,1);disco(g,'#2f5b52',14,7,4);R(g,'#8cc152',12,5,3,3);R(g,'#ff6f61',15,6,2,4);R(g,'#fff1a8',12,8,3,2)}],
@@ -100,7 +101,8 @@ const S={
  unagi:['Anguila',g=>{nig('#8a4a2c','#c9803f','#5e2d22')(g);R(g,'#3b7566',11,1,3,11)}],
  dragon:['Dragon roll',g=>{nig('#8cc152','#d3ea8c','#4f8a45')(g)}],
  tempura:['Tempura',g=>{nig('#f0b04a','#ffe0a0','#c47a2c')(g)}]};
-const cinta=['salmon','maki','california','atun','ebi','temaki','ikura','tamago'],orden=[...cinta,'sashimi','unagi','dragon','tempura'];
+const cinta=['misterio','salmon','maki','california','atun','ebi','temaki','ikura','tamago'],orden=[...cinta.slice(1),'sashimi','unagi','dragon','tempura'];
+const PISTA={salmon:'pescado naranja con rayitas claras sobre arroz.',maki:'rollito chico con el alga por fuera.',california:'rollo con el arroz por fuera y palta adentro.',atun:'pescado rojo oscuro sobre arroz.',ebi:'langostino con su colita, sobre arroz.',temaki:'cono de alga que se come con la mano.',ikura:'bolitas naranjas brillantes sobre arroz con alga.',tamago:'omelette amarillo sujeto con una tira de alga.',sashimi:'tajadas de pescado solas, sin arroz.',unagi:'pescado marrón con salsa dulce sobre arroz.',dragon:'rollo cubierto con láminas de palta.',tempura:'frito y crocante, de color dorado.'};
 const colPlato=['#e2574c','#5d8fd6','#ffc65c','#7fb069'];
 function sushi(k,plato,sombra){const c=document.createElement('canvas');c.width=28;c.height=plato?21:15;const g=c.getContext('2d');
  if(plato){const q=colPlato[cinta.indexOf(k)%4];disco(g,K,14,15,13,5);disco(g,q,14,14,13,4);disco(g,'#fff1d0',14,13,10,3)}
@@ -152,8 +154,8 @@ function escena(n,f){
  const pl=Math.ceil(n/2),px=[14,116,33,97];for(const s of[2,3,0,1])for(let i=0,m=s<2?Math.min(14,Math.ceil((pl-s)/2)):Math.min(16,Math.ceil((pl-28-s+2)/2));i<m;i++){const y=(s<2?139:134)-i*3,x=px[s]+(i*7%3)-1;R(g,K,x-9,y-2,19,4);R(g,colPlato[(i*3+s)%4],x-8,y-1,17,2);R(g,'#fff1d0',x-7,y-1,9,1)}
  fugu(g,n,65,142,{f});
 }
-const ini={salmon:9,maki:8,california:6,atun:4,ikura:4};let lista=Object.entries(ini).flatMap(([k,v])=>Array(v).fill(k)),f=0;
-const frase=n=>!n?'Fugu tiene hambre. ¿Qué pedimos primero?':n<10?'¡Ñam! Esto recién empieza.':n<25?'Fugu ya se está inflando un poco…':n<45?'¡Otra! Todavía queda lugar en esta panza.':'No me entra ni un grano de arroz…';
+const ini={salmon:9,maki:8,california:6,atun:4,misterio:4};let lista=Object.entries(ini).flatMap(([k,v])=>Array(v).fill(k)),f=0;
+const frase=n=>!n?'Tengo hambre. Si no sabes cuál es, ¡tócame a mí!':n<10?'¡Ñam! Esto recién empieza.':n<25?'Fugu ya se está inflando un poco…':n<45?'¡Otra! Todavía queda lugar en esta panza.':'No me entra ni un grano de arroz…';
 const c0=$('cinta');for(const k of cinta){const b=document.createElement('button');b.className='plato';b.dataset.k=k;b.append(sushi(k,1),S[k][0]);const n=document.createElement('b');n.hidden=true;b.append(n);c0.append(b)}
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function sale(){const n=lista.length,v=parseFloat($('pago').value.replace(',','.'));$('cada').textContent=n&&v>0?'Bs '+(v/n).toFixed(2).replace('.',','):'Sin precio'}
@@ -161,12 +163,12 @@ function pinta(){const n=lista.length,c={};lista.forEach(k=>c[k]=(c[k]||0)+1);es
  for(const b of c0.children){const e=b.lastChild,v=c[b.dataset.k];e.hidden=!v;e.textContent=v||''}
  const g=$('fin').getContext('2d');g.drawImage($('cv'),0,0);$('total').textContent=`¡${n} ${n==1?'pieza':'piezas'}!`;
  $('comido').replaceChildren(...cinta.filter(k=>c[k]).map(k=>{const d=document.createElement('div');d.append(sushi(k),'x'+c[k]);return d}));sale();
- const ya=orden.filter(k=>c[k]||k=='tamago'||k=='sashimi');$('cuantos').textContent=`Descubriste ${ya.length} de ${orden.length} tipos`;
- $('rejilla').replaceChildren(...orden.map(k=>{const s=ya.includes(k),d=document.createElement('div');d.className='ficha px'+(s?'':' no');d.append(sushi(k,0,!s),s?S[k][0]:'Sin probar');return d}))}
+ const ya=orden.filter(k=>c[k]||k=='tamago'||k=='sashimi'||k=='ikura');$('cuantos').textContent=`Descubriste ${ya.length} de ${orden.length} tipos`;
+ $('rejilla').replaceChildren(...orden.map(k=>{const s=ya.includes(k),d=document.createElement('button');d.className='ficha px'+(s?'':' no');d.onclick=()=>{const g=$('premio').getContext('2d');g.clearRect(0,0,56,46);g.imageSmoothingEnabled=false;g.drawImage(sushi(k),0,8,56,30);$('pista').textContent=S[k][0]+': '+PISTA[k]};d.append(sushi(k,0,!s),s?S[k][0]:'Sin probar');return d}))}
 function suma(k,b){lista.push(k);pinta();if(quieto||!b)return;const p=$('comer').getBoundingClientRect(),a=b.getBoundingClientRect(),v=sushi(k),z=$('escena').offsetHeight;v.className='vuela';$('comer').append(v);
  v.animate([{transform:`translate(${a.left-p.left+6}px,${a.top-p.top}px)`},{transform:`translate(${p.width/2-56}px,${z*.62}px)`}],{duration:320,easing:'steps(7)'}).onfinish=()=>v.remove()}
 c0.onclick=e=>{const b=e.target.closest('.plato');if(b)suma(b.dataset.k,b)};
-$('escena').onclick=()=>suma(lista.at(-1)||'salmon');$('des').onclick=()=>{lista.pop();pinta()};$('pago').oninput=sale;
+$('escena').onclick=()=>suma('misterio');$('des').onclick=()=>{lista.pop();pinta()};$('pago').oninput=sale;
 const ir=i=>$(i).scrollIntoView({behavior:quieto?'auto':'smooth',block:'center',inline:'center'});$('ter').onclick=()=>ir('cuenta');$('alb').onclick=()=>ir('album');
 // fondo del album: olas seigaiha
 {const c=document.createElement('canvas');c.width=16;c.height=8;const g=c.getContext('2d');R(g,'#3f6b52',0,0,16,8);for(const[x,y]of[[8,8],[0,12],[16,12],[8,16]])for(const r of[8,5,2])for(let a=3.14;a<6.29;a+=.05)R(g,'#4c7c60',x+Math.cos(a)*r,y+Math.sin(a)*r);$('album').style.backgroundImage=`url(${c.toDataURL()})`}
