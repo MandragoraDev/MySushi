@@ -124,7 +124,8 @@ export const dibujarFugu = (g: Lienzo, n: number, cx: number, base: number, o: O
 
   if (accesorio) ponerAccesorio(g, accesorio, { cx, cy, rx, ry, ex, ey, er });
 
-  if (conNumero) {
+  // En cero no se escribe: el "0" parecía otra boca
+  if (conNumero && n > 0) {
     const te = e < 1 ? 1 : p < 0.2 ? 1 : p < 0.45 || n > 999 ? 2 : 3;
     numero(g, n, cx, Math.max(by + (e < 1 ? 5 : 7), Math.round(cy + ry * 0.52 - 3.5 * te)), te, K);
   }

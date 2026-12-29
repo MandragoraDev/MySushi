@@ -20,4 +20,4 @@ export type Tipo = keyof typeof SUSHI;
 export const esTipo = (x: unknown): x is Tipo => typeof x === "string" && Object.hasOwn(SUSHI, x);
 export const TODOS = Object.keys(SUSHI) as Tipo[];
 /** Los que se pueden descubrir: todos menos el misterioso. */
-export const ALBUM = TODOS.filter((t) => t !== "misterio");
+export const ALBUM: Tipo[] = TODOS.filter((t) => t !== "misterio");
